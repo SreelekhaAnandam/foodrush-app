@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Confirmed | FoodRush</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text></svg>">
+</head>
+<body data-page="confirmation">
+
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-icon">🔥</div>
+      <span class="logo-text">Food<span>Rush</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="restaurants.html">Restaurants</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="cart.html" class="cart-btn">🛒<span class="cart-count hidden">0</span></a>
+    </div>
+  </nav>
+
+  <div class="confirm-page">
+    <div class="confirm-card fade-up">
+      <div class="confirm-animation">🎉</div>
+      <h1 class="confirm-title">Order Placed!</h1>
+      <p class="confirm-subtitle">Your food is being prepared with love. Estimated delivery in 35-45 minutes.</p>
+
+      <div class="confirm-details" id="confirmDetails">
+        <div class="confirm-detail-row"><span class="label">Loading...</span></div>
+      </div>
+
+      <!-- Live Tracking -->
+      <button class="track-btn" id="trackBtn" onclick="toggleTracking()">
+        📍 Track Your Order
+      </button>
+      <div class="tracking-section" id="trackingSection"></div>
+
+      <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 8px;">
+        <a href="restaurants.html" class="btn btn-primary">Order Again 🍕</a>
+        <a href="index.html" class="btn btn-secondary">Back to Home</a>
+      </div>
+
+      <div style="margin-top: 32px; padding: 20px; background: rgba(255,179,0,0.08); border: 1px solid rgba(255,179,0,0.2); border-radius: var(--radius-md); text-align: center;">
+        <div style="font-size: 1.4rem; margin-bottom: 8px;">⭐ Enjoying FoodRush?</div>
+        <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 16px;">Share with friends and both get ₹50 off!</p>
+        <button class="btn btn-outline btn-sm" onclick="navigator.share ? navigator.share({title:'FoodRush', url: window.location.origin}) : showToast('Link copied!', '', 'success')">
+          🔗 Share & Earn
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="js/app.js"></script>
+  <script src="js/components.js"></script>
+</body>
+</html>

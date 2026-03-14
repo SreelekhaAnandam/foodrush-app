@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu | FoodRush</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text></svg>">
+</head>
+<body data-page="menu">
+
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-icon">🔥</div>
+      <span class="logo-text">Food<span>Rush</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="restaurants.html">Restaurants</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="cart.html" class="cart-btn">🛒<span class="cart-count hidden">0</span></a>
+      <a href="login.html" class="btn btn-primary btn-sm" id="authBtn">Sign In</a>
+    </div>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">🏠 Home</a>
+    <a href="restaurants.html">🍽️ Restaurants</a>
+    <a href="cart.html">🛒 Cart</a>
+    <a href="login.html">👤 Sign In</a>
+  </div>
+
+  <!-- Restaurant Header (injected by JS) -->
+  <div id="restaurantHeader"></div>
+
+  <!-- Menu -->
+  <section class="section" style="padding-top: 40px;">
+    <div class="container">
+      <div class="section-header fade-up">
+        <div class="section-title-group">
+          <div class="eyebrow">Menu</div>
+          <h2>Choose your dishes</h2>
+        </div>
+        <a href="cart.html" class="btn btn-primary">
+          🛒 View Cart <span id="menuCartCount" style="display:none"></span>
+        </a>
+      </div>
+
+      <!-- Veg filter -->
+      <div class="filter-bar fade-up" style="margin-bottom: 24px;">
+        <div class="filter-chip active" onclick="filterMenu('all', this)">🍽️ All</div>
+        <div class="filter-chip" onclick="filterMenu('veg', this)">🥦 Veg Only</div>
+        <div class="filter-chip" onclick="filterMenu('bestseller', this)">🏆 Bestsellers</div>
+      </div>
+
+      <div class="food-grid fade-up" id="menuItems"></div>
+    </div>
+  </section>
+
+  <!-- Floating Cart Bar -->
+  <div id="cartBar" style="display:none; position:fixed; bottom:0; left:0; right:0; background: var(--gradient-primary); padding: 16px 5%; display: flex; justify-content: space-between; align-items: center; z-index: 500; box-shadow: 0 -4px 24px rgba(255,61,0,0.4);">
+    <span id="cartBarText" style="color:white; font-weight:700; font-size:1rem">0 items</span>
+    <a href="cart.html" class="btn" style="background:white; color:var(--primary); font-weight:700; padding: 10px 24px;">View Cart →</a>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo"><div class="logo-icon">🔥</div><span class="logo-text">Food<span>Rush</span></span></a>
+        <p class="brand-desc">Delivering happiness to your doorstep.</p>
+      </div>
+      <div class="footer-col"><h4>Company</h4><ul class="footer-links"><li><a href="#">About</a></li></ul></div>
+      <div class="footer-col"><h4>Help</h4><ul class="footer-links"><li><a href="contact.html">Contact</a></li></ul></div>
+      <div class="footer-col"><h4>Legal</h4><ul class="footer-links"><li><a href="#">Privacy</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><span class="footer-copy">© 2025 FoodRush.</span></div>
+  </footer>
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="js/app.js"></script>
+  <script src="js/components.js"></script>
+  <script>
+    function filterMenu(type, el) {
+      document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+      const params = new URLSearchParams(window.location.search);
+      const id = parseInt(params.get('id'));
+      const items = MENU_ITEMS[id] || [];
+      let filtered = items;
+      if (type === 'veg') filtered = items.filter(i => i.veg);
+      else if (type === 'bestseller') filtered = items.filter(i => i.bestseller);
+      const params2 = new URLSearchParams(window.location.search);
+      const rid = parseInt(params2.get('id'));
+      const rest = RESTAURANTS.find(r => r.id === rid);
+      const el2 = document.getElementById('menuItems');
+      if (el2) {
+        el2.innerHTML = filtered.length
+          ? filtered.map(item => renderFoodCard(item, rid, rest?.name || '')).join('')
+          : '<div class="no-results" style="grid-column:1/-1"><div class="no-results-icon">🔍</div><h3>No items match</h3></div>';
+        updateQuantityControls();
+      }
+    }
+
+    // Update floating cart bar
+    const origSaveCart = window.saveCart;
+    document.addEventListener('DOMContentLoaded', () => {
+      const origUpdate = updateCartUI;
+      setInterval(() => {
+        const count = getCartCount();
+        const bar = document.getElementById('cartBar');
+        const barText = document.getElementById('cartBarText');
+        if (bar && barText) {
+          if (count > 0) {
+            bar.style.display = 'flex';
+            barText.textContent = `${count} item${count > 1 ? 's' : ''} · ₹${getCartTotal()}`;
+          } else {
+            bar.style.display = 'none';
+          }
+        }
+      }, 500);
+    });
+  </script>
+</body>
+</html>

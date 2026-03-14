@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FoodRush — Order Food Online</title>
+  <meta name="description" content="Order food from the best restaurants near you. Fast delivery, great deals.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text></svg>">
+</head>
+<body data-page="home">
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-icon">🔥</div>
+      <span class="logo-text">Food<span>Rush</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="restaurants.html">Restaurants</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="cart.html" class="cart-btn" title="Cart">🛒<span class="cart-count hidden">0</span></a>
+      <a href="login.html" class="btn btn-primary btn-sm" id="authBtn">Sign In</a>
+    </div>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">🏠 Home</a>
+    <a href="restaurants.html">🍽️ Restaurants</a>
+    <a href="cart.html">🛒 Cart</a>
+    <a href="contact.html">📞 Contact</a>
+    <a href="login.html">👤 Sign In</a>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge"><span class="dot"></span> 500+ Restaurants. 30-min delivery.</div>
+      <h1 class="hero-title">
+        Crave it.<br>
+        <span class="highlight">Order it.</span><br>
+        Devour it.
+      </h1>
+      <p class="hero-subtitle">Discover the best food from top restaurants near you. Lightning-fast delivery, unbeatable offers.</p>
+      <div class="hero-actions">
+        <a href="restaurants.html" class="btn btn-primary btn-lg">Order Now →</a>
+        <a href="#categories" class="btn btn-secondary btn-lg">Browse Menu</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="number">500+</div><div class="label">Restaurants</div></div>
+        <div class="hero-stat"><div class="number">2M+</div><div class="label">Happy customers</div></div>
+        <div class="hero-stat"><div class="number">30 min</div><div class="label">Avg delivery</div></div>
+      </div>
+    </div>
+    <div class="hero-image">
+      <div class="hero-food-grid" id="heroFoods"></div>
+      <div class="floating-badge top-left">⭐ 4.9 Rating</div>
+      <div class="floating-badge bottom-right">🔥 Hot deals today</div>
+    </div>
+  </section>
+
+  <!-- SEARCH -->
+  <div class="search-section">
+    <div class="search-container">
+      <span class="search-icon">🔍</span>
+      <input type="text" class="search-bar" id="searchInput" placeholder="Search restaurants, cuisines, dishes...">
+      <button class="search-clear" id="searchClear">✕</button>
+      <div class="search-suggestions" id="searchSuggestions"></div>
+    </div>
+  </div>
+
+  <!-- CATEGORIES -->
+  <section class="section" id="categories">
+    <div class="container">
+      <div class="section-header fade-up">
+        <div class="section-title-group">
+          <div class="eyebrow">Explore</div>
+          <h2>What are you craving?</h2>
+        </div>
+        <a href="restaurants.html" class="btn btn-secondary btn-sm">See all →</a>
+      </div>
+      <div class="categories-grid fade-up" id="categoriesGrid"></div>
+    </div>
+  </section>
+
+  <!-- OFFERS -->
+  <section class="section" style="background: var(--dark-2); padding-top: 60px; padding-bottom: 60px;">
+    <div class="container">
+      <div class="section-header fade-up">
+        <div class="section-title-group">
+          <div class="eyebrow">Deals</div>
+          <h2>Today's Hot Offers 🔥</h2>
+        </div>
+      </div>
+      <div class="offers-grid fade-up" id="offersGrid"></div>
+    </div>
+  </section>
+
+  <!-- FEATURED RESTAURANTS -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header fade-up">
+        <div class="section-title-group">
+          <div class="eyebrow">Top Picks</div>
+          <h2>Featured Restaurants</h2>
+        </div>
+        <a href="restaurants.html" class="btn btn-secondary btn-sm">View all →</a>
+      </div>
+      <div class="restaurants-grid fade-up" id="restaurantsGrid"></div>
+    </div>
+  </section>
+
+  <!-- POPULAR DISHES -->
+  <section class="section" style="background: var(--dark-2); padding-top: 60px; padding-bottom: 60px;">
+    <div class="container">
+      <div class="section-header fade-up">
+        <div class="section-title-group">
+          <div class="eyebrow">Trending</div>
+          <h2>Popular Dishes Right Now</h2>
+        </div>
+      </div>
+      <div class="food-grid fade-up" id="featuredFoods"></div>
+    </div>
+  </section>
+
+  <!-- APP PROMO -->
+  <section class="section">
+    <div class="container">
+      <div style="background: linear-gradient(135deg, #1A0000, #2D1500); border: 1px solid rgba(255,61,0,0.2); border-radius: var(--radius-xl); padding: 60px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;" class="fade-up">
+        <div>
+          <div class="eyebrow" style="font-size:0.82rem; font-weight:600; color:var(--primary); text-transform:uppercase; letter-spacing:2px; margin-bottom:16px">Mobile App</div>
+          <h2 style="margin-bottom:16px">Order faster with our app</h2>
+          <p style="margin-bottom:32px">Get exclusive app-only deals, real-time tracking, and lightning-fast checkout.</p>
+          <div style="display:flex; gap:16px; flex-wrap:wrap">
+            <a href="#" class="btn btn-primary">📱 App Store</a>
+            <a href="#" class="btn btn-secondary">🤖 Google Play</a>
+          </div>
+        </div>
+        <div style="text-align:center; font-size:8rem">📱</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo" style="margin-bottom:0">
+          <div class="logo-icon">🔥</div>
+          <span class="logo-text">Food<span>Rush</span></span>
+        </a>
+        <p class="brand-desc">Delivering happiness to your doorstep. Fresh food from the best restaurants near you.</p>
+        <div class="social-links">
+          <a href="#" class="social-link">📸</a>
+          <a href="#" class="social-link">🐦</a>
+          <a href="#" class="social-link">👍</a>
+          <a href="#" class="social-link">▶️</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul class="footer-links">
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Press</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>For You</h4>
+        <ul class="footer-links">
+          <li><a href="restaurants.html">Restaurants</a></li>
+          <li><a href="#">Offers</a></li>
+          <li><a href="#">FoodRush Pro</a></li>
+          <li><a href="contact.html">Help Center</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul class="footer-links">
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Use</a></li>
+          <li><a href="#">Cookie Policy</a></li>
+          <li><a href="#">Refund Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2025 FoodRush. Made with ❤️ for food lovers.</span>
+      <div class="app-badges">
+        <a href="#" class="app-badge">📱 App Store</a>
+        <a href="#" class="app-badge">🤖 Google Play</a>
+      </div>
+    </div>
+  </footer>
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="js/app.js"></script>
+  <script src="js/components.js"></script>
+</body>
+</html>
